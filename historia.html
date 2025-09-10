@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historia - I.E OFELIA VELÁSQUEZ</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%) !important;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(360deg);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 10px 20px !important;
+      border-radius: 25px;
+      margin: 0 5px;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,0.1) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-link.active {
+      background: #ffc107 !important;
+      color: #004080 !important;
+    }
+
+    header { 
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white; 
+      padding: 80px 0; 
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="0,100 1000,0 1000,100"/></svg>') no-repeat bottom;
+      background-size: cover;
+    }
+    
+    header h1 { 
+      font-size: 3em; 
+      margin: 0;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    header p { 
+      font-size: 1.3em;
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+    }
+
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      background: linear-gradient(180deg, #004080, #0066cc);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+      border-radius: 3px;
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      background-color: inherit;
+      width: 50%;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      right: -17px;
+      background: #0066cc;
+      border: 4px solid #ffffff;
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+      box-shadow: 0 0 0 3px #004080;
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      left: 50%;
+    }
+
+    .right::after {
+      left: -16px;
+    }
+
+    .timeline-content {
+      padding: 30px;
+      background: white;
+      position: relative;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-left: 5px solid #0066cc;
+    }
+
+    .timeline-year {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      display: inline-block;
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 1.1em;
+    }
+
+    .history-stats {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 40px 0;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 20px;
+    }
+
+    .stat-number {
+      font-size: 3em;
+      font-weight: bold;
+      color: #004080;
+      display: block;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 1.1em;
+      margin-top: 10px;
+    }
+
+    .mission-vision {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      border-radius: 20px;
+      padding: 50px;
+      margin: 40px 0;
+      text-align: center;
+    }
+
+    .mission-vision h3 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-weight: bold;
+      color: #004080;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      color: #004080;
+    }
+
+    @media screen and (max-width: 600px) {
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item::before {
+        left: 60px;
+        border: medium solid white;
+        border-width: 10px 10px 10px 0;
+        border-color: transparent white transparent transparent;
+      }
+
+      .left::after, .right::after {
+        left: 15px;
+      }
+
+      .right {
+        left: 0%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2em;
+      }
+      
+      .timeline-content {
+        padding: 20px;
+      }
+      
+      .mission-vision {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <img src="imagenes/logo.jpg" alt="Logo Colegio" width="50" height="50" class="me-2 rounded-circle">
+        I.E OFELIA VELÁSQUEZ
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html"><i class="bi bi-people me-1"></i>Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link active" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+          <li class="nav-item"><a class="nav-link" href="academico.html"><i class="bi bi-book me-1"></i>Área Académica</a></li>
+          <li class="nav-item"><a class="nav-link" href="actividades.html"><i class="bi bi-calendar-event me-1"></i>Actividades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1 data-aos="fade-down"><i class="bi bi-clock-history me-3"></i>Nuestra Historia</h1>
+    <p data-aos="fade-up" data-aos-delay="300">Más de 65 años formando líderes en Tarapoto</p>
+  </header>
+
+  <!-- Historia Timeline -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold text-primary" data-aos="fade-up">Línea de Tiempo</h2>
+        <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Un recorrido por los momentos más importantes de nuestra institución</p>
+      </div>
+
+      <div class="timeline">
+        <!-- 1957 -->
+        <div class="timeline-item left" data-aos="fade-right">
+          <div class="timeline-content">
+            <div class="timeline-year">1957</div>
+            <h3><i class="bi bi-flag me-2 text-primary"></i>Fundación en Rioja</h3>
+            <p>Nuestra institución educativa fue creada en Mayo de 1957 en la ciudad de Rioja, marcando el inicio de una noble misión educativa en la región San Martín.</p>
+          </div>
+        </div>
+
+        <!-- 1958 -->
+        <div class="timeline-item right" data-aos="fade-left">
+          <div class="timeline-content">
+            <div class="timeline-year">1958</div>
+            <h3><i class="bi bi-geo-alt me-2 text-primary"></i>Traslado a Tarapoto</h3>
+            <p>Por razones de escasa población escolar, la institución fue reubicada a la ciudad de Tarapoto, funcionando como Colegio Estatal de Mujeres, según Resolución Ministerial Nº 029 del 20 de febrero de 1958.</p>
+          </div>
+        </div>
+
+        <!-- 1970s -->
+        <div class="timeline-item left" data-aos="fade-right">
+          <div class="timeline-content">
+            <div class="timeline-year">1970s</div>
+            <h3><i class="bi bi-building me-2 text-primary"></i>Primeras Expansiones</h3>
+            <p>Durante esta década, la institución experimentó un crecimiento significativo en infraestructura y matrícula estudiantil, consolidándose como una de las principales instituciones educativas de la ciudad.</p>
+          </div>
+        </div>
+
+        <!-- 1990s -->
+        <div class="timeline-item right" data-aos="fade-left">
+          <div class="timeline-content">
+            <div class="timeline-year">1990s</div>
+            <h3><i class="bi bi-people me-2 text-primary"></i>Educación Mixta</h3>
+            <p>La institución evolucionó hacia un modelo de educación mixta, abriendo sus puertas tanto a estudiantes mujeres como varones, enriqueciendo así la experiencia educativa.</p>
+          </div>
+        </div>
+
+        <!-- 2010s -->
+        <div class="timeline-item left" data-aos="fade-right">
+          <div class="timeline-content">
+            <div class="timeline-year">2010s</div>
+            <h3><i class="bi bi-laptop me-2 text-primary"></i>Era Digital</h3>
+            <p>Implementación de tecnologías educativas modernas y programas de innovación pedagógica, adaptándose a las nuevas demandas del siglo XXI.</p>
+          </div>
+        </div>
+
+        <!-- 2020s -->
+        <div class="timeline-item right" data-aos="fade-left">
+          <div class="timeline-content">
+            <div class="timeline-year">2020s</div>
+            <h3><i class="bi bi-cloud me-2 text-primary"></i>G-Suite for Education</h3>
+            <p>Adopción de la plataforma G-Suite for Education de Google, modernizando completamente los procesos educativos y preparando a los estudiantes para el futuro digital.</p>
+          </div>
+        </div>
+
+        <!-- 2025 -->
+        <div class="timeline-item left" data-aos="fade-right">
+          <div class="timeline-content">
+            <div class="timeline-year">2025</div>
+            <h3><i class="bi bi-trophy me-2 text-primary"></i>Presente</h3>
+            <p>Actualmente contamos con 37 aulas, 1153 estudiantes, 60 docentes y 21 trabajadores administrativos, consolidándonos como una institución líder en educación de calidad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="section-padding bg-light">
+    <div class="container">
+      <div class="history-stats" data-aos="fade-up">
+        <h2 class="text-center mb-5 text-primary">Nuestros Números</h2>
+        <div class="row">
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number">67</span>
+              <div class="stat-label">Años de Historia</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number">1,153</span>
+              <div class="stat-label">Estudiantes</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number">60</span>
+              <div class="stat-label">Docentes</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number">37</span>
+              <div class="stat-label">Aulas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión y Visión -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 mb-4">
+          <div class="mission-vision" data-aos="fade-right">
+            <h3><i class="bi bi-bullseye me-2"></i>Nuestra Misión</h3>
+            <p>Brindar una educación integral de calidad, formando estudiantes competentes, críticos y con valores sólidos, preparándolos para enfrentar los desafíos del mundo moderno y contribuir al desarrollo de su comunidad.</p>
+          </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+          <div class="mission-vision" data-aos="fade-left">
+            <h3><i class="bi bi-eye me-2"></i>Nuestra Visión</h3>
+            <p>Ser reconocidos como la institución educativa líder en la región San Martín, destacando por nuestra excelencia académica, innovación pedagógica y formación de ciudadanos íntegros que transformen positivamente la sociedad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="section-padding bg-light">
+    <div class="container text-center">
+      <div data-aos="fade-up">
+        <h2 class="display-5 fw-bold text-primary mb-4">¡Únete a Nuestra Historia!</h2>
+        <p class="lead mb-4">Más de 65 años formando líderes. Sé parte de nuestra tradición educativa de excelencia.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="nosotros.html" class="btn btn-custom btn-lg">
+            <i class="bi bi-people me-2"></i>Conoce más sobre nosotros
+          </a>
+          <a href="contacto.html" class="btn btn-custom btn-lg">
+            <i class="bi bi-envelope me-2"></i>Contáctanos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+  </script>
+</body>
+</html>

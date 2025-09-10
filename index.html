@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - I.E OFELIA VELÁSQUEZ</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar de Bootstrap con logo (manteniendo tu estructura) */
+    .navbar {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%) !important;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(360deg);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 10px 20px !important;
+      border-radius: 25px;
+      margin: 0 5px;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,0.1) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-link.active {
+      background: #ffc107 !important;
+      color: #004080 !important;
+    }
+
+    /* Encabezado (manteniendo tu estructura) */
+    header { 
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white; 
+      padding: 60px; 
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="0,100 1000,0 1000,100"/></svg>') no-repeat bottom;
+      background-size: cover;
+    }
+    
+    header h1 { 
+      font-size: 3em; 
+      margin: 0;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    header p { 
+      font-size: 1.2em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sección bienvenida (manteniendo tu estructura y contenido) */
+    .bienvenida {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url("imagenes/presentacion.png") center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+    }
+    
+    .bienvenida h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    }
+    
+    .bienvenida p {
+      font-size: 1.2em;
+      line-height: 1.6;
+      max-width: 900px;
+      margin: 20px auto;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Nuevas secciones */
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #004080;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #004080, #0066cc);
+      border-radius: 2px;
+    }
+
+    /* Galería */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Noticias y eventos */
+    .news-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .news-card .card-img-top {
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .news-card:hover .card-img-top {
+      transform: scale(1.05);
+    }
+
+    .news-date {
+      background: #004080;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 0.8em;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1;
+    }
+
+    /* Formulario de contacto */
+    .contact-form {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    .form-control {
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      padding: 12px 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #004080;
+      box-shadow: 0 0 0 0.2rem rgba(0, 64, 128, 0.25);
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(135deg, #003366 0%, #0052a3 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+      color: white;
+      padding: 60px 0 30px;
+    }
+
+    .footer-section h5 {
+      color: #0066cc;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .footer-section a {
+      color: #cccccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: #0066cc;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 45px;
+      height: 45px;
+      background: #0066cc;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 45px;
+      margin-right: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: #004080;
+      transform: translateY(-3px);
+    }
+
+    /* Animaciones personalizadas */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2em;
+      }
+      
+      .bienvenida h2 {
+        font-size: 2em;
+      }
+      
+      .section-title {
+        font-size: 2em;
+      }
+      
+      .contact-form {
+        padding: 30px 20px;
+      }
+
+      .nav-link {
+        margin: 2px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔹 Navbar de Bootstrap con logo (manteniendo tu estructura exacta) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+        <!-- Aquí va el logo -->
+        <img src="imagenes/logo.jpg" alt="Logo Colegio" width="50" height="50" class="me-2 rounded-circle">
+        I.E OFELIA VELÁSQUEZ
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html"><i class="bi bi-people me-1"></i>Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+          <li class="nav-item"><a class="nav-link" href="academico.html"><i class="bi bi-book me-1"></i>Área Académica</a></li>
+          <li class="nav-item"><a class="nav-link" href="actividades.html"><i class="bi bi-calendar-event me-1"></i>Actividades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🔹 Encabezado (manteniendo tu estructura exacta) -->
+  <header>
+    <h1 data-aos="fade-down">I.E OFELIA VELÁSQUEZ</h1>
+    <p data-aos="fade-up" data-aos-delay="300">Formando líderes del mañana con excelencia académica</p>
+  </header>
+
+  <!-- 🔹 Sección bienvenida (manteniendo tu estructura y contenido exacto) -->
+  <section class="bienvenida">
+    <div class="container">
+      <h2 data-aos="fade-up">¡Bienvenidos!</h2>
+      <p data-aos="fade-up" data-aos-delay="100">
+        Nos alegra recibirlos en el portal oficial de nuestra institución educativa.  
+        Aquí podrán conocer más sobre nuestra institución, sus áreas académicas, actividades, 
+        y los valores que nos identifican como comunidad educativa.  
+      </p>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Les invitamos a recorrer cada sección y descubrir cómo trabajamos juntos para 
+        formar a los futuros líderes con disciplina, respeto y compromiso.
+      </p>
+      <p data-aos="fade-up" data-aos-delay="300">
+        <strong>NUESTRA INSTITUCIÓN</strong><br>
+        Somos una Institución Educativa creada en Mayo de 1957 en la ciudad de Rioja, sin embargo, 
+        por razones de escasa población escolar, fue reubicada a la ciudad de Tarapoto, funcionando 
+        como Colegio Estatal de Mujeres, según Resolución Ministerial Nº 029 del 20 de febrero de 1958.
+      </p>
+      <p data-aos="fade-up" data-aos-delay="400">
+        Actualmente contamos con 37 aulas, con un total de 1153 estudiantes, 60 docentes y 21 trabajadores administrativos. 
+      </p>
+      <p data-aos="fade-up" data-aos-delay="500">
+        La IE ofrece una educación de calidad basada en la formación integral del estudiante: mente, cuerpo y espíritu. 
+        Contamos con la plataforma <b>G-SUITE FOR EDUCATION</b> de Google.  
+        Brindamos un servicio educativo acorde a los avances de la ciencia y la tecnología, la investigación y la innovación.
+      </p>
+      <p data-aos="fade-up" data-aos-delay="600">
+        Finalmente, invitamos a todos nuestros ex alumnos a seguir contribuyendo con su apoyo incondicional, 
+        a la población tarapotina y de otras regiones que visiten y conozcan las bondades y los éxitos de nuestra Institución Educativa.
+      </p>
+
+      <!-- 🔹 Botones Bootstrap (dos botones como solicitaste) -->
+      <div class="text-center mt-4">
+        <a href="nosotros.html" class="btn btn-warning btn-lg fw-bold me-3 px-5 py-3" data-aos="zoom-in" data-aos-delay="700" style="border-radius: 25px; box-shadow: 0 10px 20px rgba(255,193,7,0.3);">
+          <i class="bi bi-people me-2"></i>Conoce más sobre nosotros
+        </a>
+        <a href="historia.html" class="btn btn-outline-light btn-lg fw-bold px-5 py-3" data-aos="zoom-in" data-aos-delay="800" style="border-radius: 25px; box-shadow: 0 10px 20px rgba(255,255,255,0.2);">
+          <i class="bi bi-clock-history me-2"></i>Nuestra historia
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 NUEVA SECCIÓN: Galería de Fotos -->
+  <section class="section-padding bg-light">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">📸 Galería de Fotos</h2>
+      
+      <!-- Carrusel principal -->
+      <div id="galeriaCarrusel" class="carousel slide mb-5" data-bs-ride="carousel" data-aos="fade-up" data-aos-delay="200">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#galeriaCarrusel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#galeriaCarrusel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#galeriaCarrusel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner rounded-4 shadow-lg">
+          <div class="carousel-item active">
+            <img src="imagenes/presentacion.png" class="d-block w-100" alt="Instalaciones del Colegio" style="height: 400px; object-fit: cover;">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Nuestras Instalaciones</h5>
+              <p>Espacios modernos diseñados para el aprendizaje</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="imagenes/logo.jpg" class="d-block w-100" alt="Actividades Académicas" style="height: 400px; object-fit: cover;">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Excelencia Académica</h5>
+              <p>Formación integral de calidad</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="imagenes/presentacion.png" class="d-block w-100" alt="Comunidad Educativa" style="height: 400px; object-fit: cover;">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Nuestra Comunidad</h5>
+              <p>Estudiantes, docentes y familias unidos</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#galeriaCarrusel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#galeriaCarrusel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+
+      <!-- Galería de miniaturas -->
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="gallery-item">
+            <img src="imagenes/logo.jpg" alt="Laboratorio de Ciencias" class="w-100">
+            <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-75 text-white p-3">
+              <h6 class="mb-0">Laboratorio de Ciencias</h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="gallery-item">
+            <img src="imagenes/presentacion.png" alt="Biblioteca" class="w-100">
+            <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-75 text-white p-3">
+              <h6 class="mb-0">Biblioteca</h6>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="gallery-item">
+            <img src="imagenes/logo.jpg" alt="Aulas Digitales" class="w-100">
+            <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-75 text-white p-3">
+              <h6 class="mb-0">Aulas Digitales</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 NUEVA SECCIÓN: Noticias y Eventos -->
+  <section class="section-padding">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">🎓 Noticias y Eventos</h2>
+      
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="card news-card">
+            <div class="position-relative">
+              <img src="imagenes/presentacion.png" class="card-img-top" alt="Evento 1">
+              <div class="news-date">15 Sep 2025</div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Ceremonia de Graduación 2025</h5>
+              <p class="card-text">Celebramos el logro de nuestros estudiantes que culminan exitosamente su educación secundaria. Una ceremonia llena de emociones y reconocimientos.</p>
+              <a href="#" class="btn btn-custom">
+                <i class="bi bi-arrow-right me-1"></i>Leer más
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="card news-card">
+            <div class="position-relative">
+              <img src="imagenes/logo.jpg" class="card-img-top" alt="Evento 2" style="object-fit: contain; background: #f8f9fa;">
+              <div class="news-date">10 Sep 2025</div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Feria de Ciencias 2025</h5>
+              <p class="card-text">Nuestros estudiantes demuestran su creatividad e innovación en la Feria de Ciencias anual, presentando proyectos de investigación científica.</p>
+              <a href="#" class="btn btn-custom">
+                <i class="bi bi-arrow-right me-1"></i>Leer más
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="card news-card">
+            <div class="position-relative">
+              <img src="imagenes/presentacion.png" class="card-img-top" alt="Evento 3">
+              <div class="news-date">05 Sep 2025</div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Nuevo Laboratorio de Robótica</h5>
+              <p class="card-text">Inauguramos nuestro moderno laboratorio de robótica, equipado con tecnología de vanguardia para fortalecer la educación STEM.</p>
+              <a href="#" class="btn btn-custom">
+                <i class="bi bi-arrow-right me-1"></i>Leer más
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 NUEVA SECCIÓN: Formulario de Contacto -->
+  <section class="section-padding bg-light">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">📞 Contáctanos</h2>
+      
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="contact-form" data-aos="fade-up" data-aos-delay="200">
+            <div class="text-center mb-4">
+              <i class="bi bi-envelope-heart text-primary" style="font-size: 3rem;"></i>
+              <h4 class="mt-3 text-primary">¿Tienes alguna consulta?</h4>
+              <p class="text-muted">Estamos aquí para ayudarte. Envíanos tu mensaje y te responderemos pronto.</p>
+            </div>
+            
+            <form id="contactForm" novalidate>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="nombre" class="form-label fw-bold">
+                    <i class="bi bi-person me-1 text-primary"></i>Nombre completo
+                  </label>
+                  <input type="text" class="form-control" id="nombre" required>
+                  <div class="invalid-feedback">Por favor ingresa tu nombre completo.</div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label for="email" class="form-label fw-bold">
+                    <i class="bi bi-envelope me-1 text-primary"></i>Correo electrónico
+                  </label>
+                  <input type="email" class="form-control" id="email" required>
+                  <div class="invalid-feedback">Por favor ingresa un correo válido.</div>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="asunto" class="form-label fw-bold">
+                  <i class="bi bi-chat-dots me-1 text-primary"></i>Asunto
+                </label>
+                <input type="text" class="form-control" id="asunto" required>
+                <div class="invalid-feedback">Por favor ingresa el asunto de tu mensaje.</div>
+              </div>
+              
+              <div class="mb-4">
+                <label for="mensaje" class="form-label fw-bold">
+                  <i class="bi bi-card-text me-1 text-primary"></i>Mensaje
+                </label>
+                <textarea class="form-control" id="mensaje" rows="5" required></textarea>
+                <div class="invalid-feedback">Por favor escribe tu mensaje.</div>
+              </div>
+              
+              <div class="text-center">
+                <button type="submit" class="btn btn-custom btn-lg px-5">
+                  <i class="bi bi-send me-2"></i>Enviar Mensaje
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 NUEVA SECCIÓN: Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="footer-section">
+            <h5><i class="bi bi-geo-alt me-2"></i>Ubicación de la institucion</h5>
+            <p><i class="bi bi-house me-2"></i>Jr. Alfonso Ugarte Cdr 1, Tarapoto, San Martín, Perú</p>
+            <p><i class="bi bi-telephone me-2"></i>(042) 123-456</p>
+            <p><i class="bi bi-envelope me-2"></i>mesadepartes@ieofeliavelasquez.com</p>
+            <p><i class="bi bi-clock me-2"></i>Lun - Vie: 7:00 AM - 6:00 PM</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="footer-section">
+            <h5><i class="bi bi-link-45deg me-2"></i>Enlaces Rápidos</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="index.html"><i class="bi bi-house me-2"></i>Inicio</a></li>
+              <li class="mb-2"><a href="nosotros.html"><i class="bi bi-people me-2"></i>Nosotros</a></li>
+              <li class="mb-2"><a href="historia.html"><i class="bi bi-clock-history me-2"></i>Historia</a></li>
+              <li class="mb-2"><a href="academico.html"><i class="bi bi-book me-2"></i>Área Académica</a></li>
+              <li class="mb-2"><a href="actividades.html"><i class="bi bi-calendar-event me-2"></i>Actividades</a></li>
+              <li class="mb-2"><a href="contacto.html"><i class="bi bi-envelope me-2"></i>Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-12 mb-4">
+          <div class="footer-section">
+            <h5><i class="bi bi-share me-2"></i>Síguenos</h5>
+            <p>Mantente conectado con nosotros en nuestras redes sociales</p>
+            <div class="social-icons">
+              <a href="https://www.facebook.com/people/IE-Ofelia-Vel%C3%A1squez-Tarapoto/100026169972917/" target="_blank" title="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="https://www.instagram.com/ofeliavelasquez_tarapoto?igsh=Mm94ZjcyM2J6emxq" title="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="https://www.youtube.com/@OfeliaVel%C3%A1squez-Tpp" target="_blank" title="YouTube"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <hr class="my-4" style="border-color: #444;">
+      
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; 2025 I.E OFELIA VELÁSQUEZ. Todos los de

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área Académica - I.E OFELIA VELÁSQUEZ</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0; 
+      padding: 0;
+      scroll-behavior: smooth;
+      background: #f8f9fa;
+    }
+
+    /* Navbar Moderno */
+    .navbar {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%) !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(360deg);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 12px 20px !important;
+      border-radius: 25px;
+      margin: 0 5px;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,0.15) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .nav-link.active {
+      background: #ffc107 !important;
+      color: #004080 !important;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(255,193,7,0.4);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 50%, #00a8ff 100%);
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    }
+
+    .hero-header h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-header p {
+      font-size: 1.4rem;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+      opacity: 0.9;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Floating Animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Section Styling */
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #004080;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #004080, #0066cc);
+      border-radius: 2px;
+    }
+
+    .section-title p {
+      font-size: 1.2rem;
+      color: #6c757d;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Nivel Cards */
+    .nivel-card {
+      background: white;
+      border-radius: 25px;
+      padding: 50px 40px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      border: none;
+      transition: all 0.4s ease;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nivel-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #004080, #0066cc, #00a8ff);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .nivel-card:hover::before {
+      transform: translateX(0);
+    }
+
+    .nivel-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+    }
+
+    .nivel-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      font-size: 2.5rem;
+      color: white;
+      box-shadow: 0 15px 35px rgba(0, 102, 204, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .nivel-card:hover .nivel-icon {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 20px 40px rgba(0, 102, 204, 0.4);
+    }
+
+    .nivel-card h3 {
+      color: #004080;
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .nivel-card p {
+      color: #6c757d;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .nivel-features {
+      list-style: none;
+      padding: 0;
+      margin: 25px 0;
+    }
+
+    .nivel-features li {
+      color: #495057;
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+      text-align: left;
+    }
+
+    .nivel-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #28a745;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* Materias Grid */
+    .materia-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .materia-card:hover {
+      border-color: #0066cc;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,102,204,0.15);
+    }
+
+    .materia-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.8rem;
+      color: #0066cc;
+      transition: all 0.3s ease;
+    }
+
+    .materia-card:hover .materia-icon {
+      background: linear-gradient(135deg, #0066cc 0%, #004080 100%);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .materia-card h5 {
+      color: #004080;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .materia-card p {
+      color: #6c757d;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.1"/><circle cx="90" cy="90" r="1" fill="white" opacity="0.1"/></svg>');
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, #ffc107, #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    /* Metodología Section */
+    .metodologia-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border-left: 6px solid #0066cc;
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+    }
+
+    .metodologia-card:hover {
+      transform: translateX(10px);
+      box-shadow: 0 20px 50px rgba(0,102,204,0.15);
+    }
+
+    .metodologia-card h4 {
+      color: #004080;
+      font-weight: bold;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .metodologia-card p {
+      color: #6c757d;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Call to Action */
+    .cta-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      border: none;
+      border-radius: 50px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(135deg, #003366 0%, #0052a3 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 102, 204, 0.4);
+      color: white;
+    }
+
+    .btn-outline-custom {
+      background: transparent;
+      border: 3px solid #0066cc;
+      border-radius: 50px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #0066cc;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline-custom:hover {
+      background: #0066cc;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 102, 204, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-header p {
+        font-size: 1.1rem;
+        padding: 0 20px;
+      }
+      
+      .nivel-card {
+        padding: 40px 30px;
+        margin-bottom: 30px;
+      }
+      
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+      
+      .nav-link {
+        margin: 2px 0;
+      }
+      
+      .stat-number {
+        font-size: 2.8rem;
+      }
+      
+      .metodologia-card {
+        padding: 30px 25px;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #004080, #0066cc);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #003366, #0052a3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="imagenes/logo.jpg" alt="Logo Colegio" width="50" height="50" class="me-2 rounded-circle">
+        <span>I.E OFELIA VELÁSQUEZ</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house me-1"></i>Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="nosotros.html">
+              <i class="bi bi-people me-1"></i>Nosotros
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="historia.html">
+              <i class="bi bi-clock-history me-1"></i>Historia
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="academico.html">
+              <i class="bi bi-book me-1"></i>Área Académica
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="actividades.html">
+              <i class="bi bi-calendar-event me-1"></i>Actividades
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contacto.html">
+              <i class="bi bi-envelope me-1"></i>Contacto
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="floating">
+        <i class="bi bi-mortarboard-fill" style="font-size: 4rem; margin-bottom: 30px; opacity: 0.8;"></i>
+      </div>
+      <h1 data-aos="fade-down">Área Académica</h1>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Ofrecemos una educación integral de calidad en todos los niveles educativos, 
+        con metodologías modernas y tecnología de vanguardia para formar líderes del mañana
+      </p>
+    </div>
+  </header>
+
+  <!-- Niveles Educativos -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Niveles Educativos</h2>
+        <p>Acompañamos a nuestros estudiantes en cada etapa de su formación académica</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Educación Inicial -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="nivel-card">
+            <div class="nivel-icon">
+              <i class="bi bi-balloon-heart"></i>
+            </div>
+            <h3>Educación Inicial</h3>
+            <p>Desarrollamos las habilidades básicas y la creatividad de los más pequeños en un ambiente seguro y estimulante.</p>
+            <ul class="nivel-features">
+              <li>Edades: 3, 4 y 5 años</li>
+              <li>Desarrollo psicomotor</li>
+              <li>Estimulación temprana</li>
+              <li>Juegos educativos</li>
+              <li>Preparación para primaria</li>
+            </ul>
+            <div class="mt-4">
+              <span class="badge bg-primary fs-6 px-3 py-2">3-5 años</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educación Primaria -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="nivel-card">
+            <div class="nivel-icon">
+              <i class="bi bi-book"></i>
+            </div>
+            <h3>Educación Primaria</h3>
+            <p>Fortalecemos las competencias fundamentales en comunicación, matemáticas, ciencias y valores ciudadanos.</p>
+            <ul class="nivel-features">
+              <li>1° a 6° grado</li>
+              <li>Curriculum Nacional</li>
+              <li>Talleres extracurriculares</li>
+              <li>Aulas digitales</li>
+              <li>Evaluación integral</li>
+            </ul>
+            <div class="mt-4">
+              <span class="badge bg-success fs-6 px-3 py-2">6-11 años</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educación Secundaria -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="nivel-card">
+            <div class="nivel-icon">
+              <i class="bi bi-mortarboard"></i>
+            </div>
+            <h3>Educación Secundaria</h3>
+            <p>Preparamos a nuestros estudiantes para la educación superior y la vida profesional con excelencia académica.</p>
+            <ul class="nivel-features">
+              <li>1° a 5° año</li>
+              <li>Orientación vocacional</li>
+              <li>Laboratorios equipados</li>
+              <li>Preparación pre-universitaria</li>
+              <li>Certificación internacional</li>
+            </ul>
+            <div class="mt-4">
+              <span class="badge bg-warning fs-6 px-3 py-2">12-17 años</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-item">
+            <span class="stat-number">1,153</span>
+            <div class="stat-label">Estudiantes</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-item">
+            <span class="stat-number">60</span>
+            <div class="stat-label">Docentes</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-item">
+            <span class="stat-number">37</span>
+            <div class="stat-label">Aulas</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="stat-item">
+            <span class="stat-number">67</span>
+            <div class="stat-label">Años Experiencia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áreas de Conocimiento -->
+  <section class="section-padding bg-light">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Áreas de Conocimiento</h2>
+        <p>Desarrollamos competencias integrales en todas las áreas del saber</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-chat-dots"></i>
+            </div>
+            <h5>Comunicación</h5>
+            <p>Desarrollo de habilidades lingüísticas, comprensión lectora y expresión oral y escrita</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="150">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-calculator"></i>
+            </div>
+            <h5>Matemática</h5>
+            <p>Lógica matemática, resolución de problemas y pensamiento analítico</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-flask"></i>
+            </div>
+            <h5>Ciencias</h5>
+            <p>Biología, Química, Física e investigación científica experimental</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="250">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-globe"></i>
+            </div>
+            <h5>Ciencias Sociales</h5>
+            <p>Historia, Geografía, cívica y formación ciudadana responsable</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-translate"></i>
+            </div>
+            <h5>Idiomas</h5>
+            <p>Inglés como segunda lengua y comunicación internacional</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="350">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-laptop"></i>
+            </div>
+            <h5>Computación</h5>
+            <p>Tecnologías de información, programación y competencias digitales</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-palette"></i>
+            </div>
+            <h5>Arte y Cultura</h5>
+            <p>Expresión artística, música, danza y apreciación cultural</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="450">
+          <div class="materia-card">
+            <div class="materia-icon">
+              <i class="bi bi-heart-pulse"></i>
+            </div>
+            <h5>Educación Física</h5>
+            <p>Desarrollo físico, deportes y promoción de vida saludable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodología -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Nuestra Metodología</h2>
+        <p>Aplicamos enfoques pedagógicos innovadores para garantizar un aprendizaje significativo</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+          <div class="metodologia-card">
+            <h4>
+              <i class="bi bi-lightbulb text-warning"></i>
+              Aprendizaje por Competencias
+            </h4>
+            <p>
+              Desarrollamos capacidades, conocimientos y actitudes que permiten a los estudiantes 
+              actuar de manera pertinente y con sentido ético ante situaciones complejas.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+          <div class="metodologia-card">
+            <h4>
+              <i class="bi bi-people text-success"></i>
+              Trabajo Colaborativo
+            </h4>
+            <p>
+              Fomentamos el trabajo en equipo, la comunicación efectiva y el desarrollo 
+              de habilidades sociales para formar ciudadanos comprometidos.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+          <div class="metodologia-card">
+            <h4>
+              <i class="bi bi-gear text-info"></i>
+              Tecnología Educativa
+            </h4>
+            <p>
+              Integramos herramientas digitales como G-Suite for Education para modernizar 
+              los procesos de enseñanza y preparar a los estudiantes para el futuro.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="250">
+          <div class="metodologia-card">
+            <h4>
+              <i class="bi bi-search text-danger"></i>
+              Investigación e Innovación
+            </h4>
+            <p>
+              Promovemos la curiosidad científica, el pensamiento crítico y la capacidad 
+              de innovación a través de proyectos de investigación estudiantil.
+            </p>
+          </div

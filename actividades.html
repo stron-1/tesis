@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividades - I.E OFELIA VELÁSQUEZ</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0; 
+      padding: 0;
+      scroll-behavior: smooth;
+      background: #f8f9fa;
+    }
+
+    /* Navbar Moderno */
+    .navbar {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%) !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(360deg);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 12px 20px !important;
+      border-radius: 25px;
+      margin: 0 5px;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,0.15) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .nav-link.active {
+      background: #ffc107 !important;
+      color: #004080 !important;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(255,193,7,0.4);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 50%, #00a8ff 100%);
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="activities" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="5" cy="15" r="0.5" fill="white" opacity="0.1"/><circle cx="15" cy="5" r="0.8" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23activities)"/></svg>');
+    }
+
+    .hero-header h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-header p {
+      font-size: 1.4rem;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+      opacity: 0.9;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Floating Animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Pulse Animation */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .pulse {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Section Styling */
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #004080;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #004080, #0066cc);
+      border-radius: 2px;
+    }
+
+    .section-title p {
+      font-size: 1.2rem;
+      color: #6c757d;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Activity Cards */
+    .activity-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border: none;
+      transition: all 0.4s ease;
+      height: 100%;
+      position: relative;
+    }
+
+    .activity-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #004080, #0066cc, #00a8ff);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+      z-index: 1;
+    }
+
+    .activity-card:hover::before {
+      transform: translateX(0);
+    }
+
+    .activity-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    }
+
+    .activity-image {
+      height: 220px;
+      background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #0066cc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .activity-image::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.1) 10px,
+        rgba(255,255,255,0.1) 20px
+      );
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%); }
+      100% { transform: translateX(100%) translateY(100%); }
+    }
+
+    .activity-card:hover .activity-image i {
+      transform: scale(1.1) rotate(5deg);
+      transition: all 0.3s ease;
+    }
+
+    .activity-body {
+      padding: 30px;
+    }
+
+    .activity-title {
+      color: #004080;
+      font-weight: bold;
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .activity-description {
+      color: #6c757d;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .activity-footer {
+      background: #f8f9fa;
+      padding: 20px 30px;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .activity-date {
+      color: #0066cc;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .activity-badge {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 2;
+    }
+
+    /* Timeline Section */
+    .timeline-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: linear-gradient(180deg, #004080, #0066cc);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      padding: 20px 40px;
+      position: relative;
+      background-color: inherit;
+      width: 50%;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: -14px;
+      background: #0066cc;
+      border: 4px solid #ffffff;
+      top: 25px;
+      border-radius: 50%;
+      z-index: 1;
+      box-shadow: 0 0 0 3px #004080;
+    }
+
+    .timeline-left {
+      left: 0;
+    }
+
+    .timeline-right {
+      left: 50%;
+    }
+
+    .timeline-right::after {
+      left: -16px;
+    }
+
+    .timeline-content {
+      padding: 25px 30px;
+      background: white;
+      position: relative;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border-left: 4px solid #0066cc;
+    }
+
+    .timeline-month {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.1"/><circle cx="90" cy="90" r="1" fill="white" opacity="0.1"/></svg>');
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+      color: #ffc107;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    /* Call to Action */
+    .cta-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      border: none;
+      border-radius: 50px;
+      padding: 18px 45px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-custom::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-custom:hover::before {
+      left: 100%;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(135deg, #003366 0%, #0052a3 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 102, 204, 0.4);
+      color: white;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+      color: white;
+      padding: 50px 0 30px;
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+      opacity: 0.8;
+    }
+
+    .footer .social-links {
+      margin-top: 20px;
+    }
+
+    .footer .social-links a {
+      color: #0066cc;
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+
+    .footer .social-links a:hover {
+      color: #ffc107;
+      transform: translateY(-3px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-header p {
+        font-size: 1.1rem;
+        padding: 0 20px;
+      }
+      
+      .activity-card {
+        margin-bottom: 30px;
+      }
+      
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+      
+      .nav-link {
+        margin: 2px 0;
+      }
+      
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-left::after, 
+      .timeline-right::after {
+        left: 15px;
+      }
+
+      .timeline-right {
+        left: 0%;
+      }
+      
+      .stat-number {
+        font-size: 2.5rem;
+      }
+      
+      .activity-body {
+        padding: 25px;
+      }
+      
+      .activity-footer {
+        padding: 15px 25px;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-in {
+      animation: slideIn 0.8s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="imagenes/logo.jpg" alt="Logo Colegio" width="50" height="50" class="me-2 rounded-circle">
+        <span>I.E OFELIA VELÁSQUEZ</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house me-1"></i>Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="nosotros.html">
+              <i class="bi bi-people me-1"></i>Nosotros
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="historia.html">
+              <i class="bi bi-clock-history me-1"></i>Historia
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="academico.html">
+              <i class="bi bi-book me-1"></i>Área Académica
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="actividades.html">
+              <i class="bi bi-calendar-event me-1"></i>Actividades
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contacto.html">
+              <i class="bi bi-envelope me-1"></i>Contacto
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="floating">
+        <i class="bi bi-stars" style="font-size: 4rem; margin-bottom: 30px; opacity: 0.8;"></i>
+      </div>
+      <h1 data-aos="fade-down">Nuestras Actividades</h1>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Descubre todas las experiencias educativas, culturales y deportivas que enriquecen 
+        la formación integral de nuestros estudiantes durante el año escolar
+      </p>
+    </div>
+  </header>
+
+  <!-- Actividades Principales -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Eventos y Programas Destacados</h2>
+        <p>Experiencias que fortalecen el aprendizaje y desarrollan talentos</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Feria de Ciencias -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="activity-card">
+            <div class="activity-badge">Académico</div>
+            <div class="activity-image">
+              <i class="bi bi-flask pulse"></i>
+            </div>
+            <div class="activity-body">
+              <h3 class="activity-title">Feria de Ciencias y Tecnología</h3>
+              <p class="activity-description">
+                Nuestros estudiantes presentan proyectos innovadores que resuelven problemas reales 
+                utilizando el método científico y tecnologías de vanguardia.
+              </p>
+            </div>
+            <div class="activity-footer">
+              <div class="activity-date">
+                <i class="bi bi-calendar-event"></i>
+                <span>Octubre 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deportes -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="activity-card">
+            <div class="activity-badge">Deportivo</div>
+            <div class="activity-image">
+              <i class="bi bi-trophy pulse"></i>
+            </div>
+            <div class="activity-body">
+              <h3 class="activity-title">Juegos Deportivos Escolares</h3>
+              <p class="activity-description">
+                Fomentamos el espíritu deportivo con competencias de fútbol, baloncesto, 
+                atletismo y volleyball. ¡El trabajo en equipo es clave!
+              </p>
+            </div>
+            <div class="activity-footer">
+              <div class="activity-date">
+                <i class="bi bi-calendar-event"></i>
+                <span>Marzo - Junio 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cultural -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="activity-card">
+            <div class="activity-badge">Cultural</div>
+            <div class="activity-image">
+              <i class="bi bi-music-note-beamed pulse"></i>
+            </div>
+            <div class="activity-body">
+              <h3 class="activity-title">Festival de Danza Folclórica</h3>
+              <p class="activity-description">
+                Celebramos nuestra cultura peruana a través de la música y la danza, 
+                con presentaciones de bailes típicos de la región San Martín.
+              </p>
+            </div>
+            <div class="activity-footer">
+              <div class="activity-date">
+                <i class="bi bi-calendar-event"></i>
+                <span>Julio 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concurso de Oratoria -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="activity-card">
+            <div class="activity-badge">Académico</div>
+            <div class="activity-image">
+              <i class="bi bi-mic pulse"></i>
+            </div>
+            <div class="activity-body">
+              <h3 class="activity-title">Concurso de Oratoria</h3>
+              <p class="activity-description">
+                Desarrollamos habilidades comunicativas y confianza en nuestros estudiantes 
+                a través de competencias de expresión oral y debate académico.
+              </p>
+            </div>
+            <div class="activity-footer">
+              <div class="activity-date">
+                <i class="bi bi-calendar-event"></i>
+                <span>Agosto 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semana del Arte -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+          <div class="activity-card">
+            <div class="activity-badge">Artístico</div>
+            <div class="activity-image">
+              <i class="bi bi-palette pulse"></i>
+            </div>
+            <div class="activity-body">
+              <h3 class="activity-title">Semana del Arte</h3>
+              <p class="activity-description">
+                Una semana dedicada a la expresión artística donde nuestros estudiantes 
+                muestran sus talentos en pintura, escultura, teatro y artes visuales.
+              </p>
+            </div>
+            <div class="activity-footer">
+              <div class="activity-date">
+                <i class="bi bi-calendar-event"></i>
+                <span>Septiembre 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Olimpiadas Matemáticas -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+          <div class="activity-card">
+            <div class="activity-badge">Académico</div>
+            <div class="activity-image">
+              <i class="bi bi-calculator pulse"></i>
+            </div>
+            <div class="activity-body">
+              <h3 class="activity-title">Olimpiadas Matemáticas</h3>
+              <p class="activity-description">
+                Desafiamos el pensamiento lógico y analítico de nuestros estudiantes 
+                con competencias matemáticas inter-escolares y regionales.
+              </p>
+            </div>
+            <div class="activity-footer">
+              <div class="activity-date">
+                <i class="bi bi-calendar-event"></i>
+                <span>Mayo 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline de Actividades -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2 style="color: #004080;">Calendario de Actividades 2025</h2>
+        <p>Planifica tu año escolar con nuestro cronograma de eventos</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item timeline-left" data-aos="fade-right">
+          <div class="timeline-content">
+            <div class="timeline-month">Marzo</div>
+            <h4 style="color: #004080;">Inicio de Juegos Deportivos</h4>
+            <p>Comienzan las competencias inter-aulas en todas las disciplinas deportivas.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-right" data-aos="fade-left">
+          <div class="timeline-content">
+            <div class="timeline-month">Mayo</div>
+            <h4 style="color: #004080;">Olimpiadas Académicas</h4>
+            <p>Matemáticas, comunicación y ciencias se unen en una gran competencia estudiantil.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-left" data-aos="fade-right">
+          <div class="timeline-content">
+            <div class="timeline-month">Julio</div>
+            <h4 style="color: #004080;">Semana Cultural</h4>
+            <p>Celebramos nuestras tradiciones con danzas, música y gastronomía típica.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-right" data-aos="fade-left">
+          <div class="timeline-content">
+            <div class="timeline-month">Agosto</div>
+            <h4 style="color: #004080;">Festival de Talentos</h4>
+            <p>Nuestros estudiantes brillan mostrando sus habilidades artísticas y creativas.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-left" data-aos="fade-right">
+          <div class="timeline-content">
+            <div class="timeline-month">Octubre</div>
+            <h4 style="color: #004080;">Feria de Ciencias</h4>
+            <p>La innovación estudiantil se hace presente con proyectos científicos.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-right" data-aos="fade-left">
+          <div class="timeline-content">
+            <div class="timeline-month">Diciembre</div>
+            <h4 style="color: #004080;">Ceremonia de Clausura</h4>
+            <p>Celebramos los logros del año con reconocimientos y graduaciones.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-calendar-check"></i>
+            </div>
+            <span class="stat-number">50+</span>
+            <div class="stat-label">Actividades Anuales</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-people"></i>
+            </div>
+            <span class="stat-number">1,000+</span>
+            <div class="stat-label">Participantes</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-trophy"></i>
+            </div>
+            <span class="stat-number">25+</span>
+            <div class="stat-label">Premios Obtenidos</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-star"></i>
+            </div>
+            <span class="stat-number">15+</span>
+            <div class="stat-label">Talleres Especializados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Talleres Extracurriculares -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Talleres Extracurriculares</h2>
+        <p>Potenciamos talentos y desarrollamos nuevas habilidades</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-robot"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Robótica</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Programación y construcción de robots educativos
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="150">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-camera"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Fotografía</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Técnicas de composición y edición digital
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-guitar"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Música</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Coro, banda escolar y instrumentos
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="250">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-masks-theater"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Teatro</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Expresión corporal y arte dramático
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-tree"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Ecología</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Cuidado del medio ambiente y sostenibilidad
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="350">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-journal-text"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Periodismo</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Redacción y comunicación escolar
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-heart-pulse"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Primeros Auxilios</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Brigadas de salud y prevención
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="450">
+          <div class="activity-card" style="height: auto;">
+            <div class="activity-image" style="height: 150px; font-size: 2.5rem;">
+              <i class="bi bi-puzzle"></i>
+            </div>
+            <div class="activity-body" style="padding: 25px;">
+              <h5 class="activity-title" style="font-size: 1.2rem;">Ajedrez</h5>
+              <p class="activity-description" style="font-size: 0.9rem;">
+                Estrategia y pensamiento lógico
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="container text-center">
+      <div data-aos="fade-up">
+        <h2 class="display-5 fw-bold text-primary mb-4">
+          ¡Únete a Nuestras Actividades!
+        </h2>
+        <p class="lead mb-5" style="color: #6c757d; max-width: 600px; margin: 0 auto 40px;">
+          Forma parte de una comunidad educativa vibrante donde cada día es una nueva oportunidad 
+          para aprender, crecer y brillar con tus talentos únicos.
+        </p>
+        <div class="d-flex justify-content-center gap-4 flex-wrap">
+          <a href="contacto.html" class="btn-custom">
+            <i class="bi bi-envelope me-2"></i>Solicita Información
+          </a>
+          <a href="nosotros.html" class="btn btn-outline-primary btn-lg" 
+             style="border-radius: 50px; padding: 18px 45px; font-weight: bold; border-width: 3px;">
+            <i class="bi bi-people me-2"></i>Conoce Más
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <p>&copy; 2025 I.E OFELIA VELÁSQUEZ. Todos los derechos reservados.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="social-links text-end">
+            <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Parallax effect for hero section
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const heroHeader = document.querySelector('.hero-header');
+      if (heroHeader) {
+        heroHeader.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+    });
+
+    // Counter animation for statistics
+    const observerOptions = {
+      threshold: 0.7
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counters = entry.target.querySelectorAll('.stat-number');
+          counters.forEach(counter => {
+            const target = parseInt(counter.textContent.replace(/\D/g, ''));
+            let count = 0;
+            const increment = target / 100;
+            
+            const timer = setInterval(() => {
+              count += increment;
+              if (count >= target) {
+                counter.textContent = target + (counter.textContent.includes('+') ? '+' : '');
+                clearInterval(timer);
+              } else {
+                counter.textContent = Math.ceil(count) + (counter.textContent.includes('+') ? '+' : '');
+              }
+            }, 20);
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) {
+      observer.observe(statsSection);
+    }
+
+    // Activity card hover effects
+    document.querySelectorAll('.activity-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-15px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Dynamic loading effect
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.activity-card').forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('slide-in');
+        }, index * 100);
+      });
+    });
+  </script>
+</body>
+</html>
